@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#164b3b"><title>قرآن‌آموز | حیات طیّبه</title>
+<style>
+:root{--g:#164b3b;--g2:#287257;--gold:#c8a45d;--bg:#f4f8f2;--ink:#20332b;--muted:#718078;--line:#e2e9e1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 Tahoma,sans-serif}header{background:linear-gradient(120deg,#103d30,#287257);color:white;padding:18px}header>div,main{max-width:850px;margin:auto}header b{font-size:18px}header small{display:block;color:#d7e5dc;font-size:11px}
+main{padding:22px 15px 50px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 4px 15px #123b300b}
+h1{font-size:26px;color:var(--g);margin:6px 0}h2{font-size:20px;color:var(--g)}h3{margin:0 0 8px;font-size:17px}.muted,.small{color:var(--muted);font-size:13px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}input,select{width:100%;min-height:48px;padding:11px;border:1.5px solid #dce8dc;border-radius:12px;font:inherit;background:white}
+button{border:0;border-radius:12px;padding:11px 16px;background:var(--g);color:white;font:inherit;font-weight:bold;min-height:46px;cursor:pointer}.gold{background:var(--gold);color:#26372d}.light{background:#eaf2eb;color:var(--g)}.wide{width:100%;margin-top:14px}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.tabs .chosen{background:var(--gold);color:#26372d}
+.hidden{display:none!important}.note{background:#fff8e9;border:1px solid #efdfb9;color:#6f5624;padding:12px;border-radius:12px;font-size:13px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;color:var(--g);font-size:23px}.stat span{font-size:12px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.bar{height:12px;background:#e9eee9;border-radius:20px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:var(--gold)}
+.lock{background:#f4f5f2;border:1px dashed #cbd5cc;border-radius:16px;padding:16px}.open{background:#edf8ef;border:1px solid #d4ead8;border-radius:16px;padding:16px}
+footer{text-align:center;background:#123b30;color:#dce9e0;padding:20px;font-size:12px}.toast{position:fixed;bottom:16px;left:16px;background:#173f32;color:white;padding:10px 15px;border-radius:10px;display:none;max-width:90vw}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body><header><div><b>۞ مؤسسه قرآنی حیات طیّبه</b><small>سامانه حفظ قرآن کریم | ویژه قرآن‌آموزان</small></div></header>
+<main>
+<section id="auth" class="card">
+ <div style="font-size:38px">🌱📖</div><h1>قدم‌به‌قدم قرآن را حفظ کنیم</h1>
+ <p class="muted">برای ورود، نام و کد اختصاصی‌ای را وارد کن که از استاد گرفته‌ای.</p>
+ <div id="loginBox">
+  <label>نام و نام خانوادگی</label><input id="loginName" maxlength="70" autocomplete="name" placeholder="نام کامل قرآن‌آموز">
+  <label>کد اختصاصی ورود</label><input id="loginCode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="کد ۱۲ نویسه‌ای">
+  <button class="wide" onclick="login()">ورود به صفحه من</button>
+ </div>
+ <p class="note">کد ورود را محرمانه نگه دار و فقط با سرپرستت در میان بگذار. اگر کد را گم کردی، از استاد بخواه کد تازه‌ای برایت بسازد.</p>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="card" style="background:linear-gradient(115deg,#164b3b,#287257);color:white"><p style="color:#e3cb91">آفرین، <b id="nameOut"></b>! 🌟</p><h1 style="color:white">هر روز یک قدم به قرآن نزدیک‌تر</h1><p>اینجا برنامه و پیشرفت حفظت را می‌بینی.</p></div>
+ <div class="stats">
+  <div class="stat"><b id="points">۰</b><span>امتیازهای تو</span></div><div class="stat"><b id="juz">۰</b><span>جزءهای تأییدشده</span></div><div class="stat"><b id="planOut">—</b><span>برنامه حفظ</span></div>
+ </div>
+ <div class="card"><h3>📘 برنامه حفظ من</h3><p id="taskOut">هنوز برنامه‌ای تعیین نشده است.</p><div class="row"><span>وضعیت</span><b id="statusOut">در انتظار بررسی</b></div></div>
+ <div class="card"><h3>پیشرفت جزء جاری</h3><div class="row"><b>میزان پیشرفت</b><b id="progressOut">۰٪</b></div><div class="bar"><i id="progressBar" style="width:0%"></i></div><p class="small">پیشرفت و تأیید جزءها را استاد ثبت می‌کند.</p></div>
+ <h2>دوره ویژه من</h2><div id="locked" class="lock"><h3>🔒 این بخش هنوز باز نشده است</h3><p>پس از تأیید حداقل یک جزء و رسیدن به امتیاز لازم، این بخش برایت باز می‌شود.</p><div class="row"><span>شرط اول</span><b>تأیید یک جزء</b></div><div class="row"><span>شرط دوم</span><b id="threshold">۳۰۰ امتیاز</b></div></div>
+ <div id="unlocked" class="open hidden"><h3>🎉 آفرین! دوره ویژه برایت باز شد.</h3><p>شرط‌های ورود به دوره را به دست آورده‌ای. اطلاعات دوره از سوی مؤسسه اعلام می‌شود.</p></div>
+ <h2>آخرین فعالیت‌ها</h2><div class="card" id="history" class="muted">هنوز فعالیتی ثبت نشده است.</div>
+ <button class="light" onclick="logout()">خروج از حساب</button>
+</section>
+</main><footer>مؤسسه قرآنی حیات طیّبه</footer><div id="toast" class="toast"></div>
+<script>
+const SUPABASE_URL="https://voleswpqtkqbfongcfxb.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_3WfbMqgedwfpXa-hlm_Edw_MMdDkzbl";
+const REQUIRED_POINTS=300;
+let client=null,profile=null;
+const $=id=>document.getElementById(id);
+function ready(){if(!window.supabase||SUPABASE_URL.startsWith("YOUR_")||SUPABASE_ANON_KEY.startsWith("YOUR_")){notify("ابتدا نشانی و کلید عمومی پروژه را در فایل تنظیم کنید.");return false}if(!client)client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});return true}
+function notify(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3500)}
+async function login(){try{if(!ready())return;const name=$('loginName').value.trim(),code=$('loginCode').value.trim().toUpperCase();if(name.length<2)throw Error('نام و نام خانوادگی را وارد کن.');if(!/^[A-HJ-NP-Z2-9]{12}$/.test(code))throw Error('کد ورود باید ۱۲ نویسه باشد.');const {data,error}=await client.rpc('learner_login',{p_full_name:name,p_code:code});if(error)throw error;if(!data||!data.length)throw Error('نام یا کد ورود درست نیست؛ از استاد راهنمایی بگیر.');profile=data[0];render();$('loginCode').value='';}catch(e){notify(e.message||'ورود انجام نشد.')}}
+function render(){if(!profile){showAuth();return}$('auth').classList.add('hidden');$('dashboard').classList.remove('hidden');$('nameOut').textContent=profile.full_name||'قرآن‌آموز';$('points').textContent=Number(profile.points||0).toLocaleString('fa-IR');$('juz').textContent=Number(profile.approved_juz||0).toLocaleString('fa-IR');$('planOut').textContent=({'1':'یک‌ساله','3':'سه‌ساله','5':'پنج‌ساله','7':'هفت‌ساله','long':'با برنامه استاد'})[profile.plan]||'—';$('taskOut').textContent=profile.task||'هنوز برنامه‌ای تعیین نشده است.';$('statusOut').textContent=profile.approved?'در حال حفظ':'در انتظار بررسی';let n=Math.max(0,Math.min(100,Number(profile.progress||0)));$('progressOut').textContent=n.toLocaleString('fa-IR')+'٪';$('progressBar').style.width=n+'%';let open=profile.approved_juz>=1&&profile.points>=REQUIRED_POINTS;$('locked').classList.toggle('hidden',open);$('unlocked').classList.toggle('hidden',!open);$('threshold').textContent=REQUIRED_POINTS.toLocaleString('fa-IR')+' امتیاز';let hist=Array.isArray(profile.history)?profile.history:[];$('history').innerHTML=hist.length?hist.slice(0,10).map(x=>`<div class="row"><span>${escapeHtml(x.title||'فعالیت')}</span><b>${escapeHtml(x.detail||'')}</b></div>`).join(''):'هنوز فعالیتی ثبت نشده است.'}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showAuth(){$('dashboard').classList.add('hidden');$('auth').classList.remove('hidden')}
+function logout(){profile=null;showAuth();$('loginName').value='';$('loginCode').value='';notify('از صفحه شخصی خارج شدید.')}
+</script></body></html>
